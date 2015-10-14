@@ -30,6 +30,6 @@ Batman will win!
 Iron Man will win!  
 nil  
 
-See how the proc says Batman will win? This is because it returns immediately, without going back to the batman_ironman_proc method.
+See how the proc says Batman will win? This is because it returns immediately, without going back to the `batman_ironman_proc` method.
 
 Our lambda, however, goes back into the method after being called, so the method returns the last code it evaluates: "Iron Man will win!"
