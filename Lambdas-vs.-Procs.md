@@ -4,7 +4,7 @@ Procs and lambdas seem pretty similar, but there two main differences.
 
 2. When a lambda returns, it passes control back to the calling method; when a proc returns, it does so immediately, without going back to the calling method.
 
-    \#proc  
+    `#proc`  
     def batman_ironman_proc
       victor = Proc.new { return "Batman will win!" }
       victor.call
@@ -13,7 +13,7 @@ Procs and lambdas seem pretty similar, but there two main differences.
 
     puts batman_ironman_proc
 
-    \#lambda  
+    `#lambda`  
     def batman_ironman_lambda
       victor = lambda { return "Batman will win!" }
       victor.call
