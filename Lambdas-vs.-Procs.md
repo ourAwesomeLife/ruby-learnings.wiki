@@ -26,9 +26,9 @@ To see how this works, take a look at the code below. Our first method calls a p
 
 This code will return:
 
-Batman will win!
-Iron Man will win!
-nil
+Batman will win!  
+Iron Man will win!  
+nil  
 
 See how the proc says Batman will win? This is because it returns immediately, without going back to the batman_ironman_proc method.
 
