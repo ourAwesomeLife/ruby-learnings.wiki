@@ -28,7 +28,7 @@ can_ride_1 = group_1.select { |height| height >= 4 }
 can_ride_2 = group_2.select { |height| height >= 4 }
 can_ride_3 = group_3.select { |height| height >= 4 }
 ```
-The code below replaces the blocks with a single proc to do the same thing.
+The code below replaces the blocks with a single proc, which is way more efficient.
 
 ```
 group_1 = [4.1, 5.5, 3.2, 3.3, 6.1, 3.9, 4.7]
