@@ -224,6 +224,7 @@ def print_movies(movie_list)
 end
 separator = '=>'
 print_movies(movies)  # FAILS!
+```
 
 A Ruby block is a closure: whenever the block executes, it can "see" the entire lexical scope available at the place where the block appears in the program text.
 
