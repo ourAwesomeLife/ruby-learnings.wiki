@@ -201,7 +201,7 @@ movies.each do |m|
 end
 ```
 
-The method `each` is an iterator available in all Ruby classes that are collection-like. It takes one argument, a block, and passes each element of the collection to the block in turn.
+The instance method `each` is an iterator available in all Ruby classes that are collection-like. It takes one argument, a block, and passes each element of the collection to the block in turn.
 
 Unlike named methods, a block can also access any variable accessible to the scope in which the block appears.
 
@@ -210,6 +210,8 @@ Unlike named methods, a block can also access any variable accessible to the sco
 separator = '=>'
 movies.each do |m|
   puts "#{m.title} #{separator} #{m.year}"
+
+
 end
 ```
 
@@ -223,3 +225,26 @@ end
 separator = '=>'
 print_movies(movies)  # FAILS!
 
+A Ruby block is a closure: whenever the block executes, it can "see" the entire lexical scope available at the place where the block appears in the program text.
+
+A closure, unlike a plain function, allows the function to access those capture variables through the closure's reference to them, even when the function is invoked outside their scope.
+
+In other words, all variables visible to the block's code at the place where the block is defined will also be visible whenever the block executes.
+
+##Operations on Collections
+Borrowed aspect of functional programming
+
+`c.map`
+`c.select`
+`c.reject`
+`c.uniq`
+`c.reverse`
+`c.compact`
+`c.flatten`
+`c.partition`
+`c.sort`
+`c.sort_by`
+`c.max`
+`c.min`
+
+- Most methods that appear to modify a collection, such as `reject`, actually return a new copy with the modifications made. Some have destructive versions whose name ends in `!`, as in `reject!`.
