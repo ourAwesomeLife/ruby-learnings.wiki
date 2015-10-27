@@ -190,3 +190,36 @@ Instance variables and class variables can only be accessed from within their cl
 
 If a method call cannot be found in the receiver's class (`a.b`, where `a` is the receiver) or any of its ancestor classes, use `method_missing`
 
+##Blocks
+
+A block is just a method without a name, or an anonymous lambda expression. It has arguments and can use local variables.
+
+Example assuming `movies` is an array of `Movie` objects
+```
+movies.each do |m|
+  puts "#{m.title} was released in #{m.year}"
+end
+```
+
+The method `each` is an iterator available in all Ruby classes that are collection-like. It takes one argument, a block, and passes each element of the collection to the block in turn.
+
+Unlike named methods, a block can also access any variable accessible to the scope in which the block appears.
+
+###Example
+```
+separator = '=>'
+movies.each do |m|
+  puts "#{m.title} #{separator} #{m.year}"
+end
+```
+
+###Example That Doesn't Work
+```
+def print_movies(movie_list)
+  movie_list.each do |m|
+    puts "#{m.title} #{separator} #{m.year}"  # FAILS!
+  end
+end
+separator = '=>'
+print_movies(movies)  # FAILS!
+
