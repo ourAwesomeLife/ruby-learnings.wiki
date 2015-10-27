@@ -1,0 +1,154 @@
+##Ruby is:
+* Interpreted
+* Object-oriented
+- Everything is an object
+- Every operation is a method call
+* Dynamically typed
+- Objects have types
+- Variables do not
+* Dynamic
+- Reflection: ask objects about themselves
+- Metaprogramming: add, modify code at runtime
+
+##Classes use UpperCamelCase
+`class FriendFinder ... end`
+
+##Methods and variables use snake_case
+```
+def learn_conventions ... end
+def faculty_member? ... end
+def charge_credit_card! ... end
+```
+
+##Constants (scoped) use ALL_CAPS_CAMEL_CASE
+`TEST_MODE = true`
+
+##Globals (not scoped) USE $ALL_CAPS_CAMEL_CASE_TOO
+`$TEST_MODE = true`
+
+##Symbols are like an immutable string whose value is itself
+```
+favorite_framework = :rails
+:rails.to_s() == "rails"
+"rails".to_sym() == :rails
+:rails == "rails"  # => false
+```
+
+##Variable
+No declarations (`Integer x = 3`)
+Local variables must be assigned before use
+Instance & class variables `==nil` until assigned
+```
+x = 3
+x = 'foo'
+```
+
+##Array
+```
+x = [1, 'two', :three]
+x[1] == 'two'
+x.length == 3
+```
+
+##Hash
+```
+w = {'a'=>1, :b=>[2, 3]}
+w[:b][0] == 2
+w.keys == ['a', :b]
+```
+
+##Methods
+Everything (except `fixnums`) is pass-by reference
+
+```
+def foo(x,y)
+  return [x,y+1]
+end
+
+def foo(x,y=0)  # y is optional, 0 if omitted
+  [x,y+1]  # last exp returned as result
+end
+
+def foo(x,y=0) ; [x,y+1] ; end
+```
+
+Call with `a,b = foo(x,y)` or `a,b = foo(x)` when optional arg used
+
+##Basic Constructs
+
+Statements end with `;` or newline, but can span line if parsing is unambiguous
+
+##Basic Comparisons & Booleans
+
+```
+==
+!=
+<
+>
+=~
+true
+false
+nil
+```
+
+##Control Flow Constructs
+
+`if` (or `unless`) cond
+  statements
+  [ `elsif` cond
+    statements ]
+  [ `else`
+    statements ]
+`end`
+
+`while` (or `until`) cond
+  statements
+`end`
+
+`1.upto(10) do |i| ... end`
+`10.times do ... end`
+collection.`each do |elt| ... end`
+
+Regular expressions (regexps, regex, regexes) allow matching a string against a pattern containing possible wildcards.
+
+They appear between slashes and may be followed by one or more letters modifying their behavior.
+
+```
+"string"
+%Q{string}
+'string'
+%q{string}
+```
+
+###Example
+```
+"fox@berekely.EDU" =~ /(.*)@(.*)\.edu$/i
+/(.*)@(.*)\.edu$/i =~ "fox@berekely.EDU"
+```
+
+If no match, value is false
+If match, value is non-false, and `$1...$n` capture parenthesized groups (`$1 == 'fox', $2 == 'berkeley'`)
+
+`/(.*)$/i`
+or
+`%r{(.*)$}i`
+or
+`Regexp.new('(.*)$', Regexp::IGNORECASE)`
+
+
+`@x` is an instance variable
+
+`@@x` is a class (static) variable
+
+Instance variables and class variables can only be accessed from within their class unless a getter or setter method is called.
+
+`@spirit_animal` is an instance variable
+`spirit_animal` is an instance method that gets the value of `@foo`
+`spirit_animal=` is an instance method that sets the value of `@foo`
+
+`attr_accessor :spirit_animal` defines both the getter and setter methods => example of metaprogramming
+
+`attr_reader :spirit_animal` defines only a getter (`spirit_animal`)
+`attr_writer :spirit_animal` defines only a setter (`spirit_animal=`)
+
+`method_missing`
