@@ -109,6 +109,7 @@ nil
 `10.times do ... end`
 collection.`each do |elt| ... end`
 
+##Regular Expressions
 Regular expressions (regexps, regex, regexes) allow matching a string against a pattern containing possible wildcards.
 
 They appear between slashes and may be followed by one or more letters modifying their behavior.
@@ -135,6 +136,42 @@ or
 or
 `Regexp.new('(.*)$', Regexp::IGNORECASE)`
 
+###Regex Quick Reference
+
+`[abc]` A single character of: a, b, or c
+`[^abc]` Any single character except: a, b, or c
+`[a-z]` Any single character in the range a-z
+`[a-zA-Z]` Any single character in the range a-z or A-Z
+`^` Start of line
+`$` End of line
+`\A` Start of string
+`\z` End of string
+`.` Any single character
+`\s` Any whitespace character
+`\S` Any non-whitespace character
+`\d` Any digit
+`\D` Any non-digit
+`\w` Any word character (letter, number, underscore)
+`\W` Any non-word character
+`\b` Any word boundary
+`(...)` Capture everything enclosed
+`(a|b)` a or b
+`a?` Zero or one of a
+`a*` Zero or more of a
+`a+` One or more of a
+`a{3}` Exactly 3 of a
+`a{3,}` 3 or more of a
+`a{3,6}` Between 3 and 6 of a
+
+Options
+`i` Case insensitive
+`m` Make dot match newlines
+`x` Ignore whitespace in regex
+`o` Perform #{...} substitutions only once
+
+####Go to rubular.com
+
+##Instance Variables & Class Variables
 
 `@x` is an instance variable
 
@@ -151,4 +188,5 @@ Instance variables and class variables can only be accessed from within their cl
 `attr_reader :spirit_animal` defines only a getter (`spirit_animal`)
 `attr_writer :spirit_animal` defines only a setter (`spirit_animal=`)
 
-`method_missing`
+If a method call cannot be found in the receiver's class (`a.b`, where `a` is the receiver) or any of its ancestor classes, use `method_missing`
+

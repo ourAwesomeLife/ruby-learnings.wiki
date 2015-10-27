@@ -14,8 +14,11 @@ git status
 git push
 
 git checkout master
-git checkout -b new-branch-name
+git checkout -b <NEW_BRANCH>
 
+## Changing a commit message after push
+git commit --amend -m "New commit message"
+git push --force origin <BRANCH_NAME>
 
 
 /////////////////////////////////////////////
