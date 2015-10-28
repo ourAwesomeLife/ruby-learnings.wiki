@@ -232,20 +232,53 @@ A closure, unlike a plain function, allows the function to access those capture 
 
 In other words, all variables visible to the block's code at the place where the block is defined will also be visible whenever the block executes.
 
-##Operations on Collections
+##Collection Methods
+
 Borrowed aspect of functional programming
 
-`c.map`
-`c.select`
-`c.reject`
-`c.uniq`
-`c.reverse`
-`c.compact`
-`c.flatten`
-`c.partition`
-`c.sort`
-`c.sort_by`
-`c.max`
-`c.min`
+* `c.map`
+* `c.select`
+* `c.reject`
+* `c.uniq`
+* `c.reverse`
+* `c.compact`
+* `c.flatten`
+* `c.partition`
+* `c.sort`
+* `c.sort_by`
+* `c.max`
+* `c.min`
 
 - Most methods that appear to modify a collection, such as `reject`, actually return a new copy with the modifications made. Some have destructive versions whose name ends in `!`, as in `reject!`.
+
+##Mix-Ins
+
+A mix-in is a collection of related behaviors that can be added to any class, although in some cases the class may have to fulfill a "contract" in order to use the mix-in.
+
+A module is Ruby's method for packaging together a group of methods as a mix-in.
+
+The collection methods `c.map`, `c.select`, etc. are part of a module called `Enumerable` that is part of Ruby's standard library. Use `include Enumerable` inside the class definition to mix it into your own class.
+
+`Enumerable` requires the class mixing it in to provide an `each` method since its collection methods are implemented in terms of `each`.
+
+##Duck Typing
+
+"If it looks like a duck and quacks like a duck, it might as well be a duck.
+
+If a class has an `each` method, it might as well be a collection, which allows `Enumerable` to provide other methods implemented in terms of `each`.
+
+* `<=>` returns -1, 0, or 1 depending on whether the first argument is less than, equal to, or greater than its second argument
+
+* `elt` refers to an element in a collection
+
+##Iterators
+
+Ruby defines `each` for built-in collection classes like `Array`.
+
+`yield` lets you define your own `each` methods that take a block, providing an elegant way to allow collections to manage their own traversal.
+
+A common use of `yield` is implementing iterators like `each` and `every_nth`.
+
+Useful design patterns arise from the desire to separate the things that change from those that stay the same. `yield` provides a better way to encapsulate the common part- the boilerplate around the user content- in its own method.
+
+`yield` is how Rails implements HTML template rendering for views: the common HTML code that goes at the beginning and end of each page is rendered, and then `yield` is used to render the page-specific content in between.
