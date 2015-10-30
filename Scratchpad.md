@@ -205,7 +205,7 @@ The instance method `each` is an iterator available in all Ruby classes that are
 
 Unlike named methods, a block can also access any variable accessible to the scope in which the block appears.
 
-###Example
+####Example
 ```
 separator = '=>'
 movies.each do |m|
@@ -215,7 +215,7 @@ movies.each do |m|
 end
 ```
 
-###Example That Doesn't Work
+####Example That Doesn't Work
 ```
 def print_movies(movie_list)
   movie_list.each do |m|
@@ -241,15 +241,15 @@ Iterators let objects manage their own traversal. If you're iterating with an in
 1.upto(10) do |x| ... end
 ```
 
-* Range Traversal
+###Range Traversal
 `my_array.each do |elt| ... end`
 
-* Array Traversal
-`hsh.each_key do |key| ... end`
+###Array Traversal
+`hsh.each_key do |key| ... end`  
 `hsh.each_pair do |key,val| ... end`
 
-* Hash Traversal
-`10.times {...}` iterator of arity zero; arity = the number of arguments a function accepts
+###Hash Traversal
+`10.times {...}` iterator of arity zero; arity = the number of arguments a function accepts  
 `10.times do ... end`
 
 ##Collection Methods
@@ -267,20 +267,20 @@ Borrowed aspect of functional programming
 * `x.sort`
 * `x.sort_by`
 * `x.max`
-* `x.min`
+* `x.min`  
 
-- Most methods that appear to modify a collection, such as `reject`, actually return a new copy with the modifications made. Some have destructive versions whose name ends in `!`, as in `reject!`.
+Most methods that appear to modify a collection, such as `reject`, actually return a new copy with the modifications made. Some have destructive versions whose name ends in `!`, as in `reject!`.
 
+`x = 'apple', 'cherry', 'apple', 'banana']`
+`x.sort # => ['apple', 'apple', 'banana', 'cherry']`
+`x.uniq.reverse # => ['banana', 'cherry', 'apple']`
+`x.reverse!` # => doesn't just make a copy, actually modifies x
 ```
-x = 'apple', 'cherry', 'apple', 'banana']
-x.sort # => ['apple', 'apple', 'banana', 'cherry']
-x.uniq.reverse # => ['banana', 'cherry', 'apple']
-x.reverse! # => doesn't just make a copy, actually modifies x
 x.map do |fruit|
   fruit.reverse
 end.sort
-# => ['ananab', 'elppa', 'elppa', 'yrrehc']
 ```
+# => ['ananab', 'elppa', 'elppa', 'yrrehc']
 
 ##Mix-Ins
 
