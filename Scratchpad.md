@@ -7,7 +7,7 @@
 - Objects have types
 - Variables do not
 * Dynamic
-- Reflection: ask objects about themselves
+- Reflection: ask objects about themselves & have them modify themselves
 - Metaprogramming: add, modify code at runtime
 
 ##Classes use UpperCamelCase
@@ -232,24 +232,55 @@ A closure, unlike a plain function, allows the function to access those capture 
 
 In other words, all variables visible to the block's code at the place where the block is defined will also be visible whenever the block executes.
 
+##Iterators
+Iterators let objects manage their own traversal. If you're iterating with an index, you're probably doing it wrong.
+
+```
+(1..10).each do |x| ... end
+(1..10).each { |x| ... }
+1.upto(10) do |x| ... end
+```
+
+* Range Traversal
+`my_array.each do |elt| ... end`
+
+* Array Traversal
+`hsh.each_key do |key| ... end`
+`hsh.each_pair do |key,val| ... end`
+
+* Hash Traversal
+`10.times {...}` iterator of arity zero; arity = the number of arguments a function accepts
+`10.times do ... end`
+
 ##Collection Methods
 
 Borrowed aspect of functional programming
 
-* `c.map`
-* `c.select`
-* `c.reject`
-* `c.uniq`
-* `c.reverse`
-* `c.compact`
-* `c.flatten`
-* `c.partition`
-* `c.sort`
-* `c.sort_by`
-* `c.max`
-* `c.min`
+* `x.map`
+* `x.select`
+* `x.reject`
+* `x.uniq`
+* `x.reverse`
+* `x.compact`
+* `x.flatten`
+* `x.partition`
+* `x.sort`
+* `x.sort_by`
+* `x.max`
+* `x.min`
 
 - Most methods that appear to modify a collection, such as `reject`, actually return a new copy with the modifications made. Some have destructive versions whose name ends in `!`, as in `reject!`.
+
+```
+x = 'apple', 'cherry', 'apple', 'banana']
+x.sort # => ['apple', 'apple', 'banana', 'cherry']
+x.uniq.reverse # => ['banana', 'cherry', 'apple']
+x.reverse! # => doesn't just make a copy, actually modifies x
+x.map do |fruit|
+  fruit.reverse
+end.sort
+# => ['ananab', 'elppa', 'elppa', 'yrrehc']
+```
 
 ##Mix-Ins
 
@@ -282,3 +313,6 @@ A common use of `yield` is implementing iterators like `each` and `every_nth`.
 Useful design patterns arise from the desire to separate the things that change from those that stay the same. `yield` provides a better way to encapsulate the common part- the boilerplate around the user content- in its own method.
 
 `yield` is how Rails implements HTML template rendering for views: the common HTML code that goes at the beginning and end of each page is rendered, and then `yield` is used to render the page-specific content in between.
+
+* `Numeric.method_missing` is the class method
+* `Numeric#method_missing` is the instance method
