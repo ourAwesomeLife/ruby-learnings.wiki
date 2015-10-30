@@ -252,6 +252,18 @@ Iterators let objects manage their own traversal. If you're iterating with an in
 `10.times {...}` iterator of arity zero; arity = the number of arguments a function accepts  
 `10.times do ... end`
 
+Ruby defines `each` for built-in collection classes like `Array`.
+
+##Yield
+
+`yield` lets you define your own `each` methods that take a block, providing an elegant way to allow collections to manage their own traversal.
+
+A common use of `yield` is implementing iterators like `each` and `every_nth`.
+
+Useful design patterns arise from the desire to separate the things that change from those that stay the same. `yield` provides a better way to encapsulate the common part- the boilerplate around the user content- in its own method.
+
+`yield` is how Rails implements HTML template rendering for views: the common HTML code that goes at the beginning and end of each page is rendered, and then `yield` is used to render the page-specific content in between.
+
 ##Collection Methods
 
 Borrowed aspect of functional programming
@@ -282,7 +294,29 @@ end.sort
 ```  
 \# => ['ananab', 'elppa', 'elppa', 'yrrehc']
 
-##Mix-Ins
+`x.collect { |f| f.include?("e") }`  
+`x.any? { |f| f.length > 5 }`  
+
+##Duck Typing
+
+"If it looks like a duck and quacks like a duck, it might as well be a duck.
+
+If a class has an `each` method, it might as well be a collection, which allows `Enumerable` to provide other methods implemented in terms of `each`.
+
+Ruby emphasizes "What methods do you respond to?" over "What class do you belong to?"
+
+How does this encourage productivity through reuse?
+
+##Modules & Mix-Ins
+
+Collection of methods that aren't a class  
+- You can't instantiate it  
+- Some modules are namespaces `Math::sin(Math::PI / 2.0` # => WHAT?  
+
+Important use of modules: mix its methods into a class  
+`class A ; include MyModule ; end  
+- `A.foo` will search `A`, then `MyModule`, then `method_missing`, in `A` & `B`, then `A`'s ancestor  
+- `sort` is actually defined in module `Enumerable`, which is mixed into Array by default
 
 A mix-in is a collection of related behaviors that can be added to any class, although in some cases the class may have to fulfill a "contract" in order to use the mix-in.
 
@@ -292,27 +326,33 @@ The collection methods `c.map`, `c.select`, etc. are part of a module called `En
 
 `Enumerable` requires the class mixing it in to provide an `each` method since its collection methods are implemented in terms of `each`.
 
-##Duck Typing
+###A Mix-In is a Contract
 
-"If it looks like a duck and quacks like a duck, it might as well be a duck.
+`Enumerable` assumes target object responds to `each`  
+  * Provides `all?`, `any?`, `collect`, `find`, `include?`, `inject`, `map`, `partition`  
 
-If a class has an `each` method, it might as well be a collection, which allows `Enumerable` to provide other methods implemented in terms of `each`.
+`Enumerable` also provides `sort`, which requires elements of the colleciton (things returned by `each`) to respond to `<=>` (spaceship operator)  
 
-* `<=>` returns -1, 0, or 1 depending on whether the first argument is less than, equal to, or greater than its second argument
+`Comparable` assumes that target object responds to `<=>(other_thing)`
+  * Provides `< <= => > == between?` for free
 
-* `elt` refers to an element in a collection
+_The class of objects doesn't matter, only the methods to which they respond!_
 
-##Iterators
+####Example: Sorting a File
+Sorting a file  
+- `File.open` returns an `IO` object  
+- `IO` objects respond to `each` by returning each line as a `String`  
 
-Ruby defines `each` for built-in collection classes like `Array`.
+So we can say  
+`File.open('filename.txt').sort`
+- Relies on `IO#each` and `String#<=>`  
 
-`yield` lets you define your own `each` methods that take a block, providing an elegant way to allow collections to manage their own traversal.
+Which lines of the file begin with a vowel?  
+`File.open('file').select { |s| s =~ /^[aeiou]/i }`
 
-A common use of `yield` is implementing iterators like `each` and `every_nth`.
+##Random Notes to Self
 
-Useful design patterns arise from the desire to separate the things that change from those that stay the same. `yield` provides a better way to encapsulate the common part- the boilerplate around the user content- in its own method.
-
-`yield` is how Rails implements HTML template rendering for views: the common HTML code that goes at the beginning and end of each page is rendered, and then `yield` is used to render the page-specific content in between.
+* The spaceship operator `<=>` returns -1, 0, or 1 depending on whether the first argument is less than, equal to, or greater than its second argument
 
 * `Numeric.method_missing` is the class method
 * `Numeric#method_missing` is the instance method
