@@ -271,16 +271,16 @@ Borrowed aspect of functional programming
 
 Most methods that appear to modify a collection, such as `reject`, actually return a new copy with the modifications made. Some have destructive versions whose name ends in `!`, as in `reject!`.
 
-`x = 'apple', 'cherry', 'apple', 'banana']`
-`x.sort # => ['apple', 'apple', 'banana', 'cherry']`
-`x.uniq.reverse # => ['banana', 'cherry', 'apple']`
-`x.reverse!` # => doesn't just make a copy, actually modifies x
+`x = 'apple', 'cherry', 'apple', 'banana']`  
+`x.sort # => ['apple', 'apple', 'banana', 'cherry']`  
+`x.uniq.reverse # => ['banana', 'cherry', 'apple']`  
+`x.reverse!` # => doesn't just make a copy, actually modifies x  
 ```
 x.map do |fruit|
   fruit.reverse
 end.sort
-```
-# => ['ananab', 'elppa', 'elppa', 'yrrehc']
+```  
+\# => ['ananab', 'elppa', 'elppa', 'yrrehc']
 
 ##Mix-Ins
 
