@@ -313,8 +313,6 @@ Modules are a way of grouping methods, classes, and constants together. They pro
 
 Modules can't be instantiated- they are a collection of methods that aren't a class.
 
-`::` is a constant lookup operator
-
 Important use of modules: mix its methods into a class  
 `class A ; include MyModule ; end  
 - `A.foo` will search `A`, then `MyModule`, then `method_missing`, in `A` & `B`, then `A`'s ancestor  
@@ -358,3 +356,5 @@ Which lines of the file begin with a vowel?
 
 * `Numeric.method_missing` is the class method
 * `Numeric#method_missing` is the instance method
+
+* `::` is a constant lookup operator; a scope resolution operator
