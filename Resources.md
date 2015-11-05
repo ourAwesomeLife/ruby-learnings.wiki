@@ -7,3 +7,5 @@
 <https://hackhands.com/three-golden-rules-understand-self-ruby/>
 
 <http://www.sitepoint.com/common-trip-ups-new-rubyists-part/>
+
+<http://www.sitepoint.com/how-to-solve-coding-anti-patterns-for-ruby-rookies/?utm_source=sitepoint&utm_medium=nextpost&utm_term=ruby>
