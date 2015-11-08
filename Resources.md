@@ -11,3 +11,5 @@
 <http://www.sitepoint.com/how-to-solve-coding-anti-patterns-for-ruby-rookies/?utm_source=sitepoint&utm_medium=nextpost&utm_term=ruby>
 
 <http://zetcode.com/lang/rubytutorial/expressions/>
+
+<http://batsov.com/articles/2014/02/17/the-elements-of-style-in-ruby-number-13-length-vs-size-vs-count/>
