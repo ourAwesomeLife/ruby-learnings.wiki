@@ -15,3 +15,5 @@
 <http://batsov.com/articles/2014/02/17/the-elements-of-style-in-ruby-number-13-length-vs-size-vs-count/>
 
 <http://stackoverflow.com/questions/3136420/difference-between-attr-accessor-and-attr-accessible>
+
+<http://www.theodinproject.com/ruby-on-rails/routing>
