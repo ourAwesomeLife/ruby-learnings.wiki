@@ -17,3 +17,5 @@
 <http://stackoverflow.com/questions/3136420/difference-between-attr-accessor-and-attr-accessible>
 
 <http://www.theodinproject.com/ruby-on-rails/routing>
+
+<http://www.theodinproject.com/ruby-on-rails/sessions-cookies-and-authentication>
