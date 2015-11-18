@@ -21,3 +21,5 @@
 <http://www.theodinproject.com/ruby-on-rails/sessions-cookies-and-authentication>
 
 <http://launchware.com/articles/acceptance-testing-asserting-sort-order>
+
+<http://www.agileventures.org/articles/testing-with-rspec-stubs-mocks-factories-what-to-choose>
