@@ -19,3 +19,5 @@
 <http://www.theodinproject.com/ruby-on-rails/routing>
 
 <http://www.theodinproject.com/ruby-on-rails/sessions-cookies-and-authentication>
+
+<http://launchware.com/articles/acceptance-testing-asserting-sort-order>
