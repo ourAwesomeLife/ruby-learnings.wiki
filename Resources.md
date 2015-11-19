@@ -23,3 +23,5 @@
 <http://launchware.com/articles/acceptance-testing-asserting-sort-order>
 
 <http://www.agileventures.org/articles/testing-with-rspec-stubs-mocks-factories-what-to-choose>
+
+<http://xaviershay.github.io/writing/docs/ruby_style_guide.html>
