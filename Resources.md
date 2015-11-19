@@ -25,3 +25,5 @@
 <http://www.agileventures.org/articles/testing-with-rspec-stubs-mocks-factories-what-to-choose>
 
 <http://xaviershay.github.io/writing/docs/ruby_style_guide.html>
+
+<http://mentalized.net/journal/2014/05/20/ruby-hash-syntax/>
