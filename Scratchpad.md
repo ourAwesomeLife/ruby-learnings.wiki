@@ -232,6 +232,20 @@ A closure, unlike a plain function, allows the function to access those capture 
 
 In other words, all variables visible to the block's code at the place where the block is defined will also be visible whenever the block executes.
 
+The map method returns the result of applying the given block to each element in the array or range.
+
+```
+%w[a b c].map { |char| char.upcase }
+=> ["A", "B", "C"]
+```
+
+Shorthand:
+```
+%w[a b c].map(&:upcase)
+=> ["A", "B", "C"]
+```
+
+
 ##Iterators
 Iterators let objects manage their own traversal. If you're iterating with an index, you're probably doing it wrong.
 
@@ -263,6 +277,50 @@ A common use of `yield` is implementing iterators like `each` and `every_nth`.
 Useful design patterns arise from the desire to separate the things that change from those that stay the same. `yield` provides a better way to encapsulate the common part- the boilerplate around the user content- in its own method.
 
 `yield` is how Rails implements HTML template rendering for views: the common HTML code that goes at the beginning and end of each page is rendered, and then `yield` is used to render the page-specific content in between.
+
+##Hashes & Symbols
+Hashes are like arrays, except they aren't limited to integer indices. Hash indices, or keys, can be almost any object. Sometimes hashes are called associative arrays. Unlike arrays, however, hashes don't generally guarantee keeping their elements in a particular order. If order matters, use an array.
+
+Hash literals use `=>`, a hashrocket, to separate keys and values.
+
+`user = { "first_name" => "Jenne, "last_name" => "Nguyen" }`
+
+In Rails, it is much more common to use symbols.
+
+`user = { :first_name => "Jenne, :last_name => "Nguyen" }`
+
+As of Ruby 1.9, new syntax (similar to JavaScript).
+
+`user = { first_name: "Jenne, last_name: "Nguyen" }`
+
+Bottom line? `:name =>` and `name:` are the same ONLY inside literal hashes.
+
+Nested hashes, hashes-of-hashes, are heavily used by Rails.
+
+The `inspect` methods returns a string with a literal representation of the object it's called on.
+
+```
+>> puts (1..5).to_a  # put an array as a string
+1
+2
+3
+4
+5
+>> puts (1..5).to_a.inspect  # put a literal array
+[1, 2, 3, 4, 5]
+>> puts :name, :name.inspect
+name
+:name
+>> puts "It worked!", "It worked!".inspect
+It worked!
+"It worked!"
+```
+
+Using `inspect` to print an object is common enough that there's a shortcut for it, the `p` function.
+```
+>> p :name  # same output as 'puts :name.inspect'
+:name
+```
 
 ##Collection Methods
 
@@ -356,3 +414,13 @@ Which lines of the file begin with a vowel?
 
 * `Numeric.method_missing` is the class method
 * `Numeric#method_missing` is the instance method
+
+#Arrays & Ranges
+
+* .split or .split(', ')
+* .join
+* a.first, a.second, a.last == a[-1]
+* a.push(6) == a << 6
+* Can convert ranges to arrays: (0..9).to_a
+* String arrays: a = %w[foo bar baz quux] ==> ["foo", "bar", "baz", "quux"]
+* Select every element from the starting point to the end of the array without explicitly having to use the array's length: `a[2..(a.length-1)]` vs. `a[2..-1]` (index-1 trick)
