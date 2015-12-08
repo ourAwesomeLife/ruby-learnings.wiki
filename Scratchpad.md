@@ -424,3 +424,23 @@ Which lines of the file begin with a vowel?
 * Can convert ranges to arrays: (0..9).to_a
 * String arrays: a = %w[foo bar baz quux] ==> ["foo", "bar", "baz", "quux"]
 * Select every element from the starting point to the end of the array without explicitly having to use the array's length: `a[2..(a.length-1)]` vs. `a[2..-1]` (index-1 trick)
+
+##Constructors
+
+A literal constructor for strings using double quotes:
+```
+>> s = "foobar"
+=> "foobar"
+>> s.class
+=> String
+```
+
+Equivalently, we can use a named constructor, which involves calling the `new` method on the class name. This way is more explicit.
+```
+>> s = String.new("foobar")
+=> "foobar"
+>> s.class
+=> String
+>> s == "foobar"
+=> true
+```
