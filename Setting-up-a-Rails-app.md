@@ -14,5 +14,15 @@ git push -u origin master
 
 `rails g scaffold Model name:string category:string description:text`  
 `rake db:migrate`  
-If not working, try `rake db:drop db:create db:migrate`  
+If not working, try `rake db:drop db:create db:migrate` or `rake db:schema:load`  
 
+```
+git co -b <new-branch-name>
+git branch
+git status
+git add .
+git commit -m "New feature"
+git co master
+git merge <new-branch-name>
+git push
+```
