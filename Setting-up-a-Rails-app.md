@@ -17,12 +17,17 @@ git push -u origin master
 If not working, try `rake db:drop db:create db:migrate` or `rake db:schema:load`  
 
 ```
-git co -b <new-branch-name>
+git co -b <new_branch_name>
 git branch
 git status
 git add .
 git commit -m "New feature"
+git push origin <new_branch_name>
 git co master
-git merge <new-branch-name>
+git merge <new_branch_name>
 git push
 ```
+
+task/
+feature/
+fix/
